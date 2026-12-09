@@ -1,7 +1,8 @@
 # Uniform Manin–Mumford in All Dimensions, Higher-Dimensional Bogomolov–Fu–Tschinkel, and Abel's (1826) Pell Problem Are Effective
 
 **Author:** Dave Goel  
-**Version:** v1.00 (December 8, 2026)
+**Version:** v1.00 (December 8, 2026)  
+**Zenodo:** [https://doi.org/10.5281/zenodo.24991880](https://doi.org/10.5281/zenodo.24991880) (all versions) / [https://doi.org/10.5281/zenodo.24991881](https://doi.org/10.5281/zenodo.24991881) (v1.00)
 
 ## Overview
 
