@@ -99,10 +99,11 @@ status:
   completeness: partial
   scope: >-
     Compares three unconditional theorems in lean/RegistryChallenge.lean and
-    lean/RegistrySolution.lean: abel_pell and abel_elementary (Proposition 5.1 except (d)) and
-    lem_3_2 (Lemma 3.2 in full), with 46 companion library modules in lean/EffectiveUniformMM/
-    (zero sorry, zero custom Lean axioms, zero native_decide in lean/EffectiveUniformMM/ and
-    lean/RegistrySolution.lean; lean/RegistryChallenge.lean carries the 3 deliberate
+    lean/RegistrySolution.lean: abel_pell (Proposition 5.1, (a) iff (c) and the period bound from
+    (iii)), abel_elementary (Proposition 5.1, (a) iff (b)), and lem_3_2 (Lemma 3.2 in full), with
+    46 companion library modules in lean/EffectiveUniformMM/ (which also prove Proposition 5.1(i)
+    and (ii); zero sorry, zero custom Lean axioms, zero native_decide in lean/EffectiveUniformMM/
+    and lean/RegistrySolution.lean; lean/RegistryChallenge.lean carries the 3 deliberate
     statement-side sorry placeholders). lean/CLAIM_MAP.tsv lists every numbered claim: 21 rows
     proved, 38 not formalized, 2 not counted. Does NOT formalize the paper's main theorems
     (Theorems 1-5 and Corollary 1.1), Proposition 5.1(d), or the geometric parts of the split rows.
