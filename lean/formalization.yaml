@@ -1,0 +1,192 @@
+version: v0.4
+project:
+  name: >-
+    Abel's Theorem on the Polynomial Pell Equation and the Genus-g Theta Addition Lemma for
+    Effective Uniform Manin-Mumford
+  description: >-
+    A Lean 4.35.0 formalization of supporting results of "Uniform Manin-Mumford in All Dimensions,
+    Higher-Dimensional Bogomolov-Fu-Tschinkel, and Abel's (1826) Pell Problem Are Effective" (Dave
+    Goel, v1.00). The Mathlib-only Palomar challenge (lean/RegistryChallenge.lean, three deliberate
+    statement-side sorry placeholders) compares three theorems, all unconditional:
+    (1) abel_pell (Proposition 5.1, (a) iff (c), with the period bound of (iii)): for D monic and
+    squarefree of degree 2g + 2 over any field with 2 /= 0 and any g, D has a square root s in
+    K((1/X)), and for either root the Pell equation A^2 - D B^2 = 1 with B /= 0 is solvable if and
+    only if the continued fraction of s is eventually periodic; every solution has deg A >= g + 1
+    and gives a period of length at most 2 (deg A - g), so with N the least degree of A the minimal
+    period is at most 2 (N - g);
+    (2) abel_elementary (Proposition 5.1, (a) iff (b)): over an algebraically closed field of
+    characteristic 0, for D squarefree of degree 2g + 2 with square root s, the Pell equation is
+    solvable if and only if some polynomial h of exact degree g makes h dx / sqrt(D) elementary in
+    Liouville's form, h / s = dv/dx + sum c_i (du_i/dx) / u_i with constants c_i and v, u_i in the
+    function field K(x)(s);
+    (3) lem_3_2 (Lemma 3.2 in full): for tau in the Siegel upper half-space, the level-4/level-8
+    theta addition formula, the projective pinning of iota_4(u) and of (iota_4(u + v),
+    iota_4(u - v)) by the rank-one cross-ratio equations, the two genus-g Riemann-Frobenius
+    duplication formulas, and the existence of integral polynomials of bidegree (3, 1) and (4, 0)
+    in the level-4 theta coordinates equal to theta[eta_1]^2 theta[eta_2]^2.
+    The companion library (lean/EffectiveUniformMM/) also proves Proposition 5.1 (i) and (ii), the
+    first claim of Lemma 5.4 and its irreducibility sentence (through the theta transformation
+    formula for Sp_2g(Z) up to a nonzero constant), Lemma 3.1(1), the covering half of Lemma 3.6,
+    the coset classification of Proposition 4.2 for abelian groups, the algebraic parts of
+    Propositions 2.1 and 2.2, and numerical steps of Lemma 2.6, Proposition 5.7 and the
+    appendices. The paper's main results, Theorems 1-5 (effective uniform Manin-Mumford,
+    Bogomolov-Fu-Tschinkel and Kummer rigidity, the uniform Abel-Pell theorem, Baker-Poonen,
+    moduli exhaustion), rest on the paper's deductions via external results (the unrefereed
+    statements of Alpoge 2026) and on abelian varieties, Jacobians and compactifications not yet in
+    Mathlib, and are NOT formalized in Lean.
+  authors:
+  - Dave Goel
+  license: Apache-2.0
+  responsible_maintainers:
+  - Dave Goel
+classification:
+  arxiv:
+  - math.NT
+  - math.AG
+  msc2020:
+  - 11G18
+  - 11G30
+  - 14G40
+  - 11F46
+  - 14K05
+sources:
+- title: >-
+    Uniform Manin-Mumford in All Dimensions, Higher-Dimensional Bogomolov-Fu-Tschinkel, and Abel's
+    (1826) Pell Problem Are Effective
+  authors:
+  - Dave Goel
+  id: 10.5281/zenodo.24991880
+  type: paper
+  location: https://doi.org/10.5281/zenodo.24991880
+  relationship: formalizes
+- title: "Ueber die Integration der Differential-Formel rho dx / sqrt(R), wenn R und rho ganze Functionen sind"
+  authors:
+  - Niels Henrik Abel
+  id: 10.1515/crll.1826.1.185
+  type: paper
+  location: https://doi.org/10.1515/crll.1826.1.185
+  relationship: formalizes
+  note: >-
+    Abel's theorem relating the polynomial Pell equation, elementary integrals of h dx / sqrt(D)
+    and the periodicity of the continued fraction of sqrt(D); formalized as abel_pell and
+    abel_elementary (Proposition 5.1 of the paper).
+- title: "Tata Lectures on Theta I"
+  authors:
+  - David Mumford
+  id: 10.1007/978-1-4899-2843-6
+  type: book
+  location: https://doi.org/10.1007/978-1-4899-2843-6
+  relationship: background
+- title: "Tata Lectures on Theta II"
+  authors:
+  - David Mumford
+  id: 10.1007/978-0-8176-4578-6
+  type: book
+  location: https://doi.org/10.1007/978-0-8176-4578-6
+  relationship: background
+- title: "Algebraic Geometry"
+  authors:
+  - Robin Hartshorne
+  id: 10.1007/978-1-4757-3849-0
+  type: book
+  location: https://doi.org/10.1007/978-1-4757-3849-0
+  relationship: other
+  note: >-
+    Chapter IV, Proposition 5.3 (uniqueness of the g^1_2 on a curve of genus at least two) is the
+    explicit named Prop hypothesis SumsOfPairs of four companion-library proof steps for Lemma 6.2
+    and Theorem 4; it enters no compared declaration and no proved claim of the paper.
+status:
+  completeness: partial
+  scope: >-
+    Compares three unconditional theorems in lean/RegistryChallenge.lean and
+    lean/RegistrySolution.lean: abel_pell and abel_elementary (Proposition 5.1 except (d)) and
+    lem_3_2 (Lemma 3.2 in full), with 46 companion library modules in lean/EffectiveUniformMM/
+    (zero sorry, zero custom Lean axioms, zero native_decide in lean/EffectiveUniformMM/ and
+    lean/RegistrySolution.lean; lean/RegistryChallenge.lean carries the 3 deliberate
+    statement-side sorry placeholders). lean/CLAIM_MAP.tsv lists every numbered claim: 21 rows
+    proved, 38 not formalized, 2 not counted. Does NOT formalize the paper's main theorems
+    (Theorems 1-5 and Corollary 1.1), Proposition 5.1(d), or the geometric parts of the split rows.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: >-
+      Under the author's direction, Anthropic Claude sessions (with Anthropic Claude helper
+      agents) authored the Lean 4.35.0 library, the Palomar challenge/solution pair, the scripts
+      and this metadata; an independent Anthropic Claude verifier session (separate run, no code
+      authored) audited every statement against the frozen v1.00 manuscript and ran the cold
+      build, axiom reports, kernel replay and comparator checks. Authoring and review used the same
+      model family in separate runs.
+fidelity:
+  divergences: >-
+    (1) Partial paper scope: Theorems 1-5 and the geometric parts of the supporting results are
+    not formalized (see lean/CLAIM_MAP.tsv).
+    (2) N: the paper defines N as the order of delta_D in the Jacobian; Lean uses N, the least
+    degree of A over the solutions. Over C the two agree by Proposition 5.1(i), whose Jacobian part
+    is not formalized.
+    (3) Elementary integrals: "elementary" is taken in Liouville's form (HasLiouvilleForm);
+    Liouville's theorem itself is not formalized.
+    (4) Generality: abel_pell holds over any field with 2 /= 0 and for every g (the paper takes C
+    and g >= 2); lem_3_2 takes the theta indices in Z^g, which contains the printed range.
+    (5) Model: K((1/X)) is LaurentSeries K in the variable 1/X; the level-N theta function is
+    theta[k/N; 0](N z, N tau) and iota_N(z) is the vector of these values.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Anthropic Claude
+  notes: >-
+    Independent statement audit against the frozen v1.00 manuscript passed. Independent cold
+    verification on Lean 4.35.0 (commit eb6cafb7290e8bd5f2937522d8d804f58f02bafc) passed on commit
+    c955cf3c2b8499374470d6bc4bc6179ad1e87b61 (all Lean sources and comparator files carry over
+    byte-identically to this branch): scripts/check.sh from an empty clone (57 mapped declarations
+    in 21 rows, AUDIT.md match, clean tree); PrintAxioms.lean and a probe of all 1822 constants
+    (1573 theorems) of the library and RegistrySolution.lean strictly on [propext,
+    Classical.choice, Quot.sound]; scripts/kernel_replay.sh (46 modules replayed; export of 67,900
+    records accepted by leanchecker, leanchecker-paranoid, lean4lean, bundled nanoda, con-leche
+    --verified and con-ron --verified) plus standalone nanoda 0.4.32 (70,172 declarations); and
+    sandboxed lake comparator passed in standard, external nanoda 0.4.32 and --paranoid modes
+    while rejecting a mutated-definition control.
+alignment:
+  namespace: EffectiveUniformMMRegistry
+  statements:
+  - source: >-
+      Proposition 5.1, (a) iff (c), with the period bound of (iii) (Abel's theorem): for D monic
+      and squarefree of degree 2g + 2 over a field with 2 /= 0, D has a square root s in K((1/X));
+      for either root, A^2 - D B^2 = 1 with B /= 0 is solvable iff the partial quotients of s are
+      eventually periodic; every solution has deg A >= g + 1 and the partial quotients from index
+      1 on have a period L with 1 <= L <= 2 (deg A - g)
+    lean: EffectiveUniformMMRegistry.abel_pell
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional; proved in EffectiveUniformMM.Pell.SquareRoot (abel_pell) through the
+      reflection of the continued-fraction recursion (EffectiveUniformMM.Pell.Abel).
+  - source: >-
+      Proposition 5.1, (a) iff (b): over an algebraically closed field of characteristic 0, for D
+      squarefree of degree 2g + 2 and s with s^2 = D in K((1/X)), A^2 - D B^2 = 1 with B /= 0 is
+      solvable iff some h /= 0 of degree exactly g has h / s = dv/dx + sum c_i (du_i/dx) / u_i with
+      constants c_i and v, u_i in K(x)(s), u_i /= 0 (Liouville's form of an elementary integral)
+    lean: EffectiveUniformMMRegistry.abel_elementary
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional; proved in EffectiveUniformMM.Pell.Elementary (abel_elementary) by residues
+      of logarithmic derivatives in RatFunc (EffectiveUniformMM.Pell.LocalResidue).
+  - source: >-
+      Lemma 3.2 in full, for tau in the Siegel upper half-space: the level-4/level-8 addition
+      formula for all k, l in Z^g; the pinning of iota_4(u) and of (iota_4(u + v), iota_4(u - v))
+      by the cross-ratio equations in level-8 coordinates given up to nonzero scalars; the two
+      Riemann-Frobenius duplication formulas for half-integer characteristics; and integral
+      polynomials, fixed before tau and z, of bidegree (3, 1) in (iota_4(0), iota_4(z)) and of
+      degree 4 in iota_4(0) equal to theta[eta_1]^2 theta[eta_2]^2 at z and at 0
+    lean: EffectiveUniformMMRegistry.lem_3_2
+    module: RegistryChallenge
+    status: proved
+    note: >-
+      Unconditional; proved in EffectiveUniformMM.Theta.Addition, Theta.Basepoint and
+      Theta.Bidegree from one product formula for real characteristics.

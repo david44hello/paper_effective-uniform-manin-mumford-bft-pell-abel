@@ -1,0 +1,62 @@
+paper_id	tex_label	tex_lines	status	lean_decl	lean_file	note
+Theorem 1	thm:MM	310-317	not formalized	-	-	Effective uniform Manin-Mumford; rests on abelian varieties, compactifications and the cited statements of Alpoge (2026), unrefereed, statements only
+Corollary 1.1	cor:MM-curve	321-326	not formalized	-	-	consequence of Theorem 1
+Theorem 2	thm:BFT	338-357	not formalized	-	-	the group core of Proposition 4.2 is in the library (see Proposition 4.2)
+Theorem 3(1), uniformity	thm:Pell	367-379	not formalized	-	-	Zariski-closed loci and the bound N_Pell
+Theorem 3(1), (a) <=> (b) <=> (c)	thm:Pell	371-375	PROVED	EffectiveUniformMM.abel_pell; EffectiveUniformMM.abel_elementary	EffectiveUniformMM/Pell/SquareRoot.lean; EffectiveUniformMM/Pell/Elementary.lean	the equivalence for one monic squarefree D of degree 2g + 2, as in Proposition 5.1 (over C; elementary = Liouville's form); (d) is not formalized; Comparator target
+Theorem 3(1), (d)	thm:Pell	376	not formalized	-	-	torsion of delta in the Jacobian
+Theorem 3(2)	thm:Pell	380	not formalized	-	-	one-parameter criterion
+Theorem 3(3)	thm:Pell	381-391	not formalized	-	-	the period bound L <= 2(N - g) used here is Proposition 5.1(iii) (PROVED); the finite test behind the algorithm is pell_finite_test (see PROOF_STEPS.tsv)
+Theorem 4	thm:BP	397-413	not formalized	-	-	the counting step from a bound on torsion points in the difference image is in the library (torsion_packets_three, torsion_packets_two; see PROOF_STEPS.tsv)
+Theorem 5	thm:moduli	417-429	not formalized	-	-	the numerical steps of Section 6.2 are in the library (see PROOF_STEPS.tsv)
+Section 2 running text, S_4 and S_8 conjugations	sec:datum	544	PROVED	EffectiveUniformMM.exists_conj_four; EffectiveUniformMM.exists_conj_eight; EffectiveUniformMM.IsPrincipal.isIgusaFourEight	EffectiveUniformMM/Datum/Index.lean	coverage link: conjugation by S_4 = diag(4, 1), S_8 = diag(8, 1) takes Gamma(192) into Gamma(48), Gamma(24), inside Gamma(4, 8)
+Running text, other mathematical claims	-	-	not formalized	-	-	the other claims of the running text are geometry (abelian varieties, moduli, compactifications) or restate numbered results
+Proposition 2.1(1)	prop:datum	578	PROVED	EffectiveUniformMM.abs_structureConstant_le_two; EffectiveUniformMM.exists_jacobiBasis; EffectiveUniformMM.finrank_jacobiLie	EffectiveUniformMM/Datum/Basis.lean	structure constants in {-2, ..., 2} over Z; the lattice is a Lie ring and Lie algebra (Datum/Lie.lean); rank n(g, m)
+Proposition 2.1(2), algebraic conditions	prop:datum	579	PROVED	EffectiveUniformMM.JacobiLie.ad_w_cubic; EffectiveUniformMM.JacobiLie.lie_w_ofSp; EffectiveUniformMM.JacobiLie.lie_w_ofVec; EffectiveUniformMM.JacobiLie.lie_w_ofCen; EffectiveUniformMM.JacobiLie.killingForm_w; EffectiveUniformMM.JacobiLie.killingForm_w_eq_zero_iff; EffectiveUniformMM.JacobiLie.lie_ofSp_ofCen; EffectiveUniformMM.JacobiLie.killingForm_ofSp	EffectiveUniformMM/Datum/Killing.lean	ad(w) has eigenvalues 0, 1, 2 with graded parts g_0, g_1, g_2; the Killing complement of w in g_0(Q) is sp_2g(Q), which centralises g_2(Q)
+Proposition 2.1(2), "mixed Shimura datum in the sense of Alpoge"	prop:datum	579	not formalized	-	-	the notion is defined in the cited archive, which is not formalized here
+Proposition 2.1(3), positivity and dimension	prop:datum	580-585	PROVED	EffectiveUniformMM.JacobiLie.lie_baseJ_cubed; EffectiveUniformMM.JacobiLie.killingForm_cartan_neg; EffectiveUniformMM.JacobiLie.four_smul_lie_baseJ_sq; EffectiveUniformMM.JacobiLie.lie_vec_lie_baseJ; EffectiveUniformMM.JacobiLie.finrank_eigenspace_baseMu	EffectiveUniformMM/Datum/Positivity.lean	the two printed verifications of Appendix A.1 (B(x, (1 + 2 ad(J0)^2) x) < 0 on sp(R); [v, [J0, v]] = sum |v_a|^2 z_a with 4 ad(J0)^2 = -1 on g_1) are proved; that they are the cited archive's positivity conditions is not formalized; the dimension is proved as the dimension of the (-1)-eigenspace of ad(mu0), not as the dimension of a domain
+Proposition 2.1(3), mu0 in the period domain	prop:datum	580	not formalized	-	-	the period domain is not formalized
+Proposition 2.2(1), exp(ad v) integral	prop:domain-gamma	592-597	PROVED	EffectiveUniformMM.JacobiLie.lie_ofVec_cubed; EffectiveUniformMM.JacobiLie.exists_expAd; EffectiveUniformMM.JacobiLie.exp_ad_ofVec	EffectiveUniformMM/Datum/Exp.lean	ad(v)^3 = 0 and 1 + ad(v) + ad(v)^2/2 is a Lie automorphism over Z; the parametrisation of the domain is not formalized
+Proposition 2.2(1), parametrisation of the domain	prop:domain-gamma	592-596	not formalized	-	-	-
+Proposition 2.2(2), automorphisms fixing g_2	prop:domain-gamma	598-602	PROVED	EffectiveUniformMM.JacobiLie.exists_lieEquiv_of_parameters; EffectiveUniformMM.JacobiLie.fixesCenter_iff	EffectiveUniformMM/Datum/Automorphism.lean	over Z, g, m >= 1: a Lie automorphism of the lattice fixes g_2 pointwise iff it is the printed product with gamma1 in Sp_2g(Z), eps_a = +-1, eps_1 = 1
+Proposition 2.2(2), the group Aut_Z(D, mu0) of the cited archive	prop:domain-gamma	598-602	not formalized	-	-	the archive's definition of the automorphism group of a datum is not formalized; the printed proof uses only that the automorphisms fix g_2
+Proposition 2.2(3), index arithmetic	prop:domain-gamma	603-612	PROVED	EffectiveUniformMM.card_symplecticGroup_le; EffectiveUniformMM.card_mul_lt_datumBound; EffectiveUniformMM.rank_le_datumBound	EffectiveUniformMM/Datum/Index.lean	|Sp_2g(Z/N)| <= N^(g(2g+1)); the printed chain at 192 is below s(g, m); 192 <= s(g, m)
+Proposition 2.2(3), last sentence	prop:domain-gamma	612	PROVED	EffectiveUniformMM.JacobiLie.parameters_of_congr	EffectiveUniformMM/Datum/Automorphism.lean	for automorphisms fixing g_2: congruent to the identity mod N (N >= 3, so N = 192) forces gamma1 = 1 mod N, all eps_a = 1, N | v, N | s
+Proposition 2.2(3), quotient and index bound	prop:domain-gamma	603-612	not formalized	-	-	the quotient is A_g^m(192); the index of Gamma_g,m(192) in the group of the cited archive
+Proposition 2.3	prop:isform	628-658	not formalized	-	-	-
+Lemma 2.4	lem:cusp-forms	664-670	not formalized	-	-	-
+Theorem 2.5, fibre indices	thm:theta-forms	685-701	PROVED	EffectiveUniformMM.theta_add_mulVec; EffectiveUniformMM.levelTheta_add_period; EffectiveUniformMM.thetaPoint_add_period; EffectiveUniformMM.theta_half_sq_add_period	EffectiveUniformMM/Theta/Periodicity.lean	the quasi-periodicity giving the fibre indices 2, 4, 1 of the generators; the cutting out by mixed automorphic forms is not formalized
+Theorem 2.5, cutting out	thm:theta-forms	685-701	not formalized	-	-	-
+Lemma 2.6, numerical part	lem:HM-vol	713-727	PROVED	EffectiveUniformMM.hodgeVolume_eq; EffectiveUniformMM.hodgeVolume_rational; EffectiveUniformMM.hodgeVolume_one; EffectiveUniformMM.hodgeVolume_two; EffectiveUniformMM.hodgeVolume_three; EffectiveUniformMM.hodgeVolume_le	EffectiveUniformMM/Numerics/HodgeVolume.lean	the two closed forms agree; V rational and positive; V(1) = 1/12, V(2) = 1/1440, V(3) = 1/90720; the two upper bounds
+Lemma 2.6, Hodge degree identity	lem:HM-vol	716-718	not formalized	-	-	the integral over the compactification
+Proposition 2.7	prop:voronoi	737-750	not formalized	-	-	the estimates of its proof (Appendix A.3) are in the library (see PROOF_STEPS.tsv)
+Proposition 2.8	prop:orbit-bij	760-766	not formalized	-	-	-
+Lemma 3.1(1)	lem:chow	791-793	PROVED	EffectiveUniformMM.isWeightedHomogeneous_bind₁_skewSubst; EffectiveUniformMM.eval_bind₁_skewSubst	EffectiveUniformMM/Numerics/ChowSkew.lean	the coefficients of F(S_0 x, ..., S_r x) in the upper-triangular entries of the skew matrices S_j are integral, linear in F and homogeneous of degree (r+1)d in x
+Lemma 3.1(2), (3)	lem:chow	794-795	not formalized	-	-	the projective dimension theorem and Chow forms are not formalized; the skew step of the proof of (2) is in PROOF_STEPS.tsv
+Lemma 3.2	lem:theta-add	805-831	PROVED	EffectiveUniformMM.levelTheta_four_add_mul_sub; EffectiveUniformMM.pin_iff; EffectiveUniformMM.pin_add_sub_iff; EffectiveUniformMM.theta_half_sq; EffectiveUniformMM.theta_half_mul_theta_half; EffectiveUniformMM.exists_bidegree_three_one; EffectiveUniformMM.exists_quartic_thetaNull	EffectiveUniformMM/Theta/Addition.lean; EffectiveUniformMM/Theta/Basepoint.lean; EffectiveUniformMM/Theta/Bidegree.lean	in full; Comparator target (lem_3_2); the indices are taken in Z^g, which contains the printed range
+Lemma 3.3	lem:Um-cutout	839-854	not formalized	-	-	-
+Lemma 3.4	lem:non-contain	876-878	not formalized	-	-	-
+Lemma 3.5	lem:nef-deg	894-912	not formalized	-	-	-
+Lemma 3.6, covering	lem:grid	932-934	PROVED	EffectiveUniformMM.grid_covering	EffectiveUniformMM/Grid/Covering.lean	T is covered by B proper hypersurface sections; the count of components by Bezout is not in it
+Lemma 3.6, Bezout count	lem:grid	932-934	not formalized	-	-	-
+Lemma 3.7	lem:non-ppav	940-952	not formalized	-	-	-
+Lemma 4.1	lem:BFT-deg	990-996	not formalized	-	-	-
+Proposition 4.2, coset classification	prop:kummer-rigidity	1002-1008	PROVED	EffectiveUniformMM.kummer_coset_iff; EffectiveUniformMM.kummer_full; EffectiveUniformMM.kummer_parity	EffectiveUniformMM/Kummer/Rigidity.lean	for abelian groups: cosets of 2-divisible subgroups in the Kummer correspondence (kummer_parity gives the injectivity); the polarization condition on psi, the closed-embedding part of (3) and the identification with special subvarieties are not formalized
+Proposition 4.2, special subvarieties	prop:kummer-rigidity	1002-1008	not formalized	-	-	-
+Proposition 5.1, (a) <=> (c) and (iii)	prop:abel-equiv	1030-1032	PROVED	EffectiveUniformMM.abel_pell	EffectiveUniformMM/Pell/SquareRoot.lean	any field with 2 /= 0, any g; every solution gives a period L <= 2(deg A - g), so with N the least degree of A the minimal period is <= 2(N - g); Comparator target
+Proposition 5.1, (a) <=> (b)	prop:abel-equiv	1030-1032	PROVED	EffectiveUniformMM.abel_elementary	EffectiveUniformMM/Pell/Elementary.lean	algebraically closed field of characteristic 0; elementary means Liouville's form; Comparator target
+Proposition 5.1(i)	prop:abel-equiv	1031	PROVED	EffectiveUniformMM.pell_degrees	EffectiveUniformMM/Pell/Degrees.lean	N is the least degree of A with A^2 - D B^2 a nonzero constant: the degrees of such A are the multiples of N; for norm one the least degree is N when K is algebraically closed, and N or 2N in general
+Proposition 5.1(ii)	prop:abel-equiv	1031	PROVED	EffectiveUniformMM.pell_logDeriv	EffectiveUniformMM/Pell/Derivation.lean	-
+Proposition 5.1, (a) <=> (d)	prop:abel-equiv	1030-1032	not formalized	-	-	the Jacobian is not formalized; N is defined here as the least degree of A, not as the order of delta
+Lemma 5.2	lem:hyp-cutout	1044-1049	not formalized	-	-	-
+Lemma 5.3	lem:root-ratios	1056-1067	not formalized	-	-	the cross-ratio step is in the library (root_cross_ratio; see PROOF_STEPS.tsv)
+Lemma 5.4, first claim	lem:auto-irred	1075-1077	PROVED	EffectiveUniformMM.exists_admissible_thetaNull_eq_zero	EffectiveUniformMM/AutoIrred/Reducible.lean	for every reducible tau, through the theta transformation formula for Sp_2g(Z) up to a nonzero constant (exists_theta_siegelAct); the admissible characteristics are Mumford's chi_S, |S| = g + 1 (card_admissible)
+Lemma 5.4, second sentence, irreducibility	lem:auto-irred	1076-1077	PROVED	EffectiveUniformMM.not_reducible_of_admissible_ne_zero	EffectiveUniformMM/AutoIrred/Irreducible.lean	stated for each splitting g = g1 + g2 (g1, g2 >= 1); it needs no condition on the non-admissible theta-nulls, so it is stronger than printed
+Lemma 5.4, second sentence, hyperelliptic locus	lem:auto-irred	1077	not formalized	-	-	the step into the hyperelliptic locus cites Poor (1994)
+Lemma 5.5	lem:pell-env	1107-1109	not formalized	-	-	-
+Proposition 5.6	prop:torsor-rigidity	1162-1164	not formalized	-	-	the count and slope arithmetic of Appendix B.1 are in the library (see PROOF_STEPS.tsv)
+Proposition 5.7	prop:weil-bound	1180-1185	not formalized	-	-	-
+Lemma 6.1	lem:X2	1217-1223	not formalized	-	-	-
+Lemma 6.2	lem:X3	1237-1244	not formalized	-	-	the injectivity of the difference map given the g^1_2 fact is in the library (delta_three_injOn, hypothesis SumsOfPairs); it is not a claim of this map
+Conjecture 7.1	conj:poly	1358-1363	NOT COUNTED	-	-	a conjecture, not a claim
+Appendix B.2 index	subsec:lean-index	1500-1531	NOT COUNTED	-	-	an index of the cited statements of Alpoge (2026), not a claim

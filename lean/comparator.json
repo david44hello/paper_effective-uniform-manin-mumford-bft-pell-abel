@@ -1,0 +1,15 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "theorem_names": [
+    "EffectiveUniformMMRegistry.abel_pell",
+    "EffectiveUniformMMRegistry.abel_elementary",
+    "EffectiveUniformMMRegistry.lem_3_2"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}
